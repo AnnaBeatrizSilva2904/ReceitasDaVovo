@@ -334,29 +334,33 @@ function reiniciarBot() {
     tipoSelecionado = "";
     ingredientesEscolhidos = [];
 
-    document.getElementById("chatBox").innerHTML = `
-        <div class="message bot-message">
-            Vamos começar de novo! Que tipo de receita você está procurando hoje?
-        </div>
+    document.querySelectorAll("#ingredientsGrid input[type='checkbox']").forEach(cb => {
+        cb.checked = false;
+        cb.parentElement.classList.remove("selected");
+    });
 
-        <div id="stepTipo" class="control-step active">
-            <button onclick="selecionarTipo('doce')">
-                <iconify-icon icon="streamline-plump:cake-slice-solid"></iconify-icon>
-                Doces
-            </button>
-
-            <button onclick="selecionarTipo('salgado')">
-                <iconify-icon icon="streamline-plump:burger-solid"></iconify-icon>
-                Salgadas
-            </button>
-
-            <button onclick="selecionarTipo('tanto_faz')">
-                <iconify-icon icon="streamline-plump:chef-toque-hat-solid"></iconify-icon>
-                Tanto Faz
-            </button>
-        </div>
-    `;
-
+    const chatBox = document.getElementById("chatBox");
+    if (chatBox) {
+        chatBox.innerHTML = `
+            <div class="message bot-message">
+                Olá! Que tipo de receita você está procurando hoje?
+            </div>
+            <div id="stepTipo" class="control-step active">
+                <button onclick="selecionarTipo('doce')">
+                    <iconify-icon icon="streamline-plump:cake-slice-solid"></iconify-icon>
+                    Doces
+                </button>
+                <button onclick="selecionarTipo('salgado')">
+                    <iconify-icon icon="streamline-plump:burger-solid"></iconify-icon>
+                    Salgadas
+                </button>
+                <button onclick="selecionarTipo('tanto_faz')">
+                    <iconify-icon icon="streamline-plump:chef-toque-hat-solid"></iconify-icon>
+                    Tanto Faz
+                </button>
+            </div>
+        `;
+    }
     document.getElementById("ingredientsGrid").innerHTML = "";
     fecharModal();
     mudarPasso("stepTipo");

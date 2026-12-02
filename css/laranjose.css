@@ -317,3 +317,14 @@ iconify-icon {
     font-size: large;
     margin: 15px 10px 15px 10px;
 }
+
+.animar-laranjose {
+    animation: puloLaranjose 0.35s ease;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+}
+
+#laranjose {
+    transition: transform 0.25s ease;
+}
