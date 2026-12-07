@@ -1,6 +1,5 @@
 package br.com.receitasdavovo.laranjose.servico;
 
-import br.com.receitasdavovo.laranjose.api.Contratos;
 import br.com.receitasdavovo.laranjose.api.Contratos.*;
 import br.com.receitasdavovo.laranjose.motor.MotorLaranjose;
 import br.com.receitasdavovo.laranjose.motor.MotorLaranjose.*;

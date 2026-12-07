@@ -271,12 +271,14 @@ section h1 {
         flex-direction: column;
         flex-wrap: wrap;
     }
+
     .cards img {
         height: 450px;
         width: auto;
     }
+
     .cards a {
-        font-weight:bold;
+        font-weight: bold;
         font-size: larger;
     }
 }
@@ -324,7 +326,7 @@ footer {
     transform: translateY(-5px);
     transition: ease-in 0.2s;
     box-shadow: 11px 9px 22px #0d004763;
-    
+
 }
 
 .doces::before {
