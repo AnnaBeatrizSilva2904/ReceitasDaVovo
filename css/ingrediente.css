@@ -1,0 +1,16 @@
+#box {
+    display: flex;
+    background-color: #4B84E1;
+    max-height: 500px;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 10px;
+}
+
+#ingredientsGrid {
+    display: grid;
+    max-height: 340px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 7px;
+}

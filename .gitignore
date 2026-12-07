@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.env
+.DS_Store
+
+# H2 demo file database
+*.mv.db
+*.trace.db

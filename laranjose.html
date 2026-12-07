@@ -7,6 +7,7 @@
     <title>Bot Laranjose - Receitas da Vovó</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/laranjose.css">
+    <link rel="stylesheet" href="css/ingrediente.css">
     <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
 </head>
 
@@ -42,7 +43,9 @@
                 </div>
                 <div id="stepIngredientes" class="control-step" style="margin-top: 15px;">
                     <h3>Selecione seus ingredientes:</h3>
-                    <div id="ingredientsGrid"></div>
+                    <div id="box">
+                        <div id="ingredientsGrid"></div>
+                    </div>
                     <div class="acoes">
                         <button onclick="processarReceitas()" id="buscar">Buscar Receitas</button>
                         <button onclick="voltarPasso1()" id="voltar">Voltar</button>

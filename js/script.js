@@ -5,29 +5,23 @@ let tipoSelecionado = "";
 let ingredientesEscolhidos = [];
 let todosIngredientes = [];
 
-// Carrega os ingredientes do banco de dados
-async function carregarIngredientes() {
-    try {
-        const resposta = await fetch(`${API_URL}/ingredientes`);
-
-        if (!resposta.ok) {
-            throw new Error("Não foi possível carregar os ingredientes.");
-        }
-
-        todosIngredientes = await resposta.json();
-        console.log("Ingredientes carregados:", todosIngredientes);
-
-    } catch (erro) {
-        console.error("Erro ao carregar ingredientes:", erro);
-        adicionarMensagem(
-            "Não consegui acessar os ingredientes. Verifique se o servidor está ligado.",
-            "bot"
-        );
+// Busca os ingredientes associados às receitas da categoria selecionada.
+// Um ingrediente presente em doces e salgados aparece nas duas listas.
+let requisicaoIngredientes = 0;
+async function carregarIngredientes(categoria = "TANTO_FAZ") {
+    const requisicaoAtual = ++requisicaoIngredientes;
+    const resposta = await fetch(
+        `${API_URL}/ingredientes?categoria=${encodeURIComponent(categoria)}`
+    );
+    if (!resposta.ok) {
+        throw new Error(`Erro ao buscar ingredientes: HTTP ${resposta.status}`);
     }
+    const dados = await resposta.json();
+    // Ignora resultados antigos se o usuário trocou de categoria.
+    if (requisicaoAtual !== requisicaoIngredientes) return false;
+    todosIngredientes = dados;
+    return true;
 }
-
-// Carrega os ingredientes assim que a página inicia
-carregarIngredientes();
 
 function adicionarMensagem(texto, remetente) {
     const chatBox = document.getElementById("chatBox");
@@ -41,26 +35,40 @@ function adicionarMensagem(texto, remetente) {
 }
 
 // Seleciona o tipo de receita
-function selecionarTipo(tipo) {
+async function selecionarTipo(tipo) {
     tipoSelecionado = tipo;
+    ingredientesEscolhidos = [];
 
     const textos = {
         doce: "Quero receitas doces! 🍰",
         salgado: "Quero receitas salgadas! 🍔",
         tanto_faz: "Tanto faz, me mostre opções! 🔄"
     };
+    const categorias = {
+        doce: "DOCE",
+        salgado: "SALGADO",
+        tanto_faz: "TANTO_FAZ"
+    };
 
     adicionarMensagem(textos[tipo], "user");
+    const grid = document.getElementById("ingredientsGrid");
+    if (grid) grid.textContent = "Carregando ingredientes...";
+    mudarPasso("stepIngredientes");
 
-    setTimeout(() => {
+    try {
+        const atual = await carregarIngredientes(categorias[tipo]);
+        if (!atual || tipoSelecionado !== tipo) return;
         adicionarMensagem(
             "Excelente! Agora me diga: quais destes ingredientes você tem em mãos?",
             "bot"
         );
-
         renderizarIngredientes();
-        mudarPasso("stepIngredientes");
-    }, 600);
+    } catch (erro) {
+        console.error("Erro ao carregar ingredientes:", erro);
+        if (tipoSelecionado !== tipo) return;
+        if (grid) grid.textContent = "Não consegui carregar os ingredientes. Verifique a API Java.";
+        adicionarMensagem("Não consegui acessar os ingredientes. Verifique se o Java está ligado.", "bot");
+    }
 }
 
 // Exibe os ingredientes recebidos do backend
@@ -104,7 +112,49 @@ function toggleIngrediente(checkbox) {
 }
 
 function voltarPasso1() {
-    mudarPasso("stepTipo");
+    tipoSelecionado = "";
+    ingredientesEscolhidos = [];
+
+    const checkboxes = document.querySelectorAll("#ingredientsGrid input[type='checkbox']");
+    checkboxes.forEach(cb => {
+        cb.checked = false;
+        if (cb.parentElement) {
+            cb.parentElement.classList.remove("selected");
+        }
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    if (chatBox) {
+        chatBox.innerHTML = `
+            <div class="message bot-message">
+                Olá! Que tipo de receita você está procurando hoje?
+            </div>
+            <div id="stepTipo" class="control-step active" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button onclick="selecionarTipo('doce')">
+                    <iconify-icon icon="streamline-plump:cake-slice-solid"></iconify-icon>
+                    Doces
+                </button>
+                <button onclick="selecionarTipo('salgado')">
+                    <iconify-icon icon="streamline-plump:burger-solid"></iconify-icon>
+                    Salgadas
+                </button>
+                <button onclick="selecionarTipo('tanto_faz')">
+                    <iconify-icon icon="streamline-plump:chef-toque-hat-solid"></iconify-icon>
+                    Tanto Faz
+                </button>
+            </div>
+        `;
+    }
+
+    if (typeof mudarPasso === "function") {
+        mudarPasso("stepTipo");
+    }
+
+    const stepTipo = document.getElementById("stepTipo");
+    if (stepTipo) {
+        stepTipo.classList.add("active");
+        stepTipo.style.display = "flex";
+    }
 }
 
 // Envia os ingredientes selecionados para o Spring Boot
@@ -331,6 +381,8 @@ function mudarPasso(stepId) {
 }
 
 function reiniciarBot() {
+    requisicaoIngredientes++;
+    todosIngredientes = [];
     tipoSelecionado = "";
     ingredientesEscolhidos = [];
 
