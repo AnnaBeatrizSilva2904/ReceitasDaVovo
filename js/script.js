@@ -104,7 +104,49 @@ function toggleIngrediente(checkbox) {
 }
 
 function voltarPasso1() {
-    mudarPasso("stepTipo");
+    tipoSelecionado = "";
+    ingredientesEscolhidos = [];
+
+    const checkboxes = document.querySelectorAll("#ingredientsGrid input[type='checkbox']");
+    checkboxes.forEach(cb => {
+        cb.checked = false;
+        if (cb.parentElement) {
+            cb.parentElement.classList.remove("selected");
+        }
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    if (chatBox) {
+        chatBox.innerHTML = `
+            <div class="message bot-message">
+                Olá! Que tipo de receita você está procurando hoje?
+            </div>
+            <div id="stepTipo" class="control-step active" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button onclick="selecionarTipo('doce')">
+                    <iconify-icon icon="streamline-plump:cake-slice-solid"></iconify-icon>
+                    Doces
+                </button>
+                <button onclick="selecionarTipo('salgado')">
+                    <iconify-icon icon="streamline-plump:burger-solid"></iconify-icon>
+                    Salgadas
+                </button>
+                <button onclick="selecionarTipo('tanto_faz')">
+                    <iconify-icon icon="streamline-plump:chef-toque-hat-solid"></iconify-icon>
+                    Tanto Faz
+                </button>
+            </div>
+        `;
+    }
+
+    if (typeof mudarPasso === "function") {
+        mudarPasso("stepTipo");
+    }
+
+    const stepTipo = document.getElementById("stepTipo");
+    if (stepTipo) {
+        stepTipo.classList.add("active");
+        stepTipo.style.display = "flex";
+    }
 }
 
 // Envia os ingredientes selecionados para o Spring Boot

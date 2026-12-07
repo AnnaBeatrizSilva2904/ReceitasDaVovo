@@ -271,12 +271,14 @@ section h1 {
         flex-direction: column;
         flex-wrap: wrap;
     }
+
     .cards img {
         height: 450px;
         width: auto;
     }
+
     .cards a {
-        font-weight:bold;
+        font-weight: bold;
         font-size: larger;
     }
 }
@@ -324,7 +326,7 @@ footer {
     transform: translateY(-5px);
     transition: ease-in 0.2s;
     box-shadow: 11px 9px 22px #0d004763;
-    
+
 }
 
 .doces::before {
@@ -376,4 +378,30 @@ footer {
     max-width: 90%;
     max-height: 80%;
     border-radius: 15px;
+}
+
+#bot {
+    display: flex;
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    z-index: 100;
+    bottom: 50px;
+    right: 50px;
+    border-radius: 100px;
+}
+
+#bot:hover{
+    transform: translateY(-3px);
+    transition: ease-in 0.5s;
+    box-shadow: 11px 9px 22px #a7abd4;
+}
+
+@media(max-width: 1000px) {
+    #bot {
+        right: 20px;
+        width: 85px;
+        height: 85px;
+    }
 }
